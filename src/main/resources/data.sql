@@ -1,4 +1,4 @@
-INSERT INTO Dish (id, name, category) VALUES
+INSERT INTO Dish (id, name, dish_type) VALUES
 (1, 'Salade fraîche', 'START'),
 (2, 'Poulet grillé', 'MAIN'),
 (1, 'Riz aux légumes', 'MAIN'),

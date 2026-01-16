@@ -9,14 +9,19 @@ public class Ingredient {
     private CategoryEnum category;
     private Dish dish;
 
-    public Ingredient() {}
-
     public Ingredient(int id, String name, Double price, CategoryEnum category, Dish dish) {
         this.id = id;
         this.name = name;
         this.price = price;
         this.category = category;
         this.dish = dish;
+    }
+
+    public Ingredient(int id, String name, Double price, CategoryEnum category) {
+        this.id = id;
+        this.name = name;
+        this.price = price;
+        this.category = category;
     }
 
     public int getId() {
@@ -49,6 +54,10 @@ public class Ingredient {
     }
     public void setDish(Dish dish) {
         this.dish = dish;
+    }
+
+    public String getDishName() {
+        return (dish != null) ? dish.getName() : null;
     }
 
     @Override

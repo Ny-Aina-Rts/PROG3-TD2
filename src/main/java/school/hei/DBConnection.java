@@ -5,10 +5,18 @@ import java.sql.DriverManager;
 import java.sql.SQLException;
 
 public class DBConnection {
-    public static Connection getDBConnection() throws SQLException {
-        String url = System.getenv("JDBC_URL");
-        String username = System.getenv("USERNAME");
-        String password = System.getenv("PASSWORD");
-        return DriverManager.getConnection(url, username, password);
+    private String JDBC_URL = System.getenv("JDBC_URL");
+    private String USERNAME = System.getenv("DB_USERNAME");
+    private String PASSWORD = System.getenv("DB_PASSWORD");
+
+    public DBConnection() {
+        if (JDBC_URL == null || USERNAME == null || PASSWORD == null) {
+            throw new RuntimeException("Missing environment variables for JDBC connection.");
+        }
     }
+
+    public Connection getDBConnection () throws SQLException {
+        return DriverManager.getConnection(JDBC_URL, USERNAME, PASSWORD);
+    }
+
 }

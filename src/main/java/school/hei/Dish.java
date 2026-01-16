@@ -1,5 +1,6 @@
 package school.hei;
 
+import java.util.ArrayList;
 import java.util.List;
 import java.util.Objects;
 
@@ -7,15 +8,12 @@ public class Dish {
     private int id;
     private String name;
     private DishTypeEnum dishType;
-    private List<Ingredient> ingredients;
+    private List<Ingredient> ingredients = new ArrayList<>();
 
-    public Dish() {}
-
-    public Dish(int id, String name, DishTypeEnum dishType, List<Ingredient> ingredients) {
+    public Dish(int id, String name, DishTypeEnum dishType) {
         this.id = id;
         this.name = name;
         this.dishType = dishType;
-        this.ingredients = ingredients;
     }
 
     public int getId() {
@@ -40,8 +38,14 @@ public class Dish {
     public void setDishType(DishTypeEnum dishType) {
         this.dishType = dishType;
     }
-    public void setIngredients(List<Ingredient> ingredients) {
-        this.ingredients = ingredients;
+
+    public void addIngredient(Ingredient ingredient) {
+        ingredients.add(ingredient);
+        ingredient.setDish(this);
+    }
+
+    public double getDishPrice() {
+        return ingredients.stream().mapToDouble(Ingredient::getPrice).sum();
     }
 
     @Override
@@ -64,9 +68,5 @@ public class Dish {
                 ", dishType=" + dishType +
                 ", ingredients=" + ingredients +
                 '}';
-    }
-
-    Double getDishPrice() {
-        throw new RuntimeException("Not Implemented");
     }
 }
